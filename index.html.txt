@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFA Agrotech Malaysia: Calculus in MD2 Pineapple Growth</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- KaTeX for high-quality mathematical rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <!-- Google Fonts: Inter for clean typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for agrotech & dashboard look -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .glow-green {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+        }
+        /* Custom scrollbar for beautiful UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header/Navigation Bar -->
+    <header class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-emerald-500 p-2.5 rounded-xl text-emerald-950 flex items-center justify-center shadow-inner">
+                    <i class="ph-bold ph-plant text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight">SFA Agrotech Malaysia</h1>
+                    <p class="text-xs text-emerald-200 font-medium">Applied Bioscience Calculus Lab &bull; MD2 Pineapple Model</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">
+                    <span class="w-2 h-2 mr-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Interactive Simulator Active
+                </span>
+                <a href="#mardi-data-sources" class="text-xs hover:underline text-teal-100 flex items-center gap-1">
+                    <i class="ph ph-database"></i> Reference Data
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Panel: Problem Statement, Math Formulas and Parameters (5 Columns) -->
+            <div class="lg:col-span-5 flex flex-col space-y-6">
+                
+                <!-- Bioscience Context Card -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col space-y-4">
+                    <div class="flex items-center space-x-2 text-emerald-700 font-bold uppercase tracking-wider text-xs">
+                        <i class="ph-bold ph-newspaper"></i>
+                        <span>The Bioscience Problem</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900 leading-tight">MD2 Pineapple Development Under Malaysian Tropical Conditions</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        In Malaysia's agrotechnology industry, managing resources (water, potassium fertilizers, hormone application) is vital for premium MD2 pineapple (<em>Ananas comosus</em>) farming. Growth behaves as a classic biological sigmoidal curve. 
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Using the mathematical constant of derivative <strong class="text-emerald-700">\(f'(x)\)</strong>, we can quantify the <strong>instantaneous weight gain rate (grams/week)</strong>. Identifying the point of maximum growth rate (inflection point) determines precisely when the plant needs peak potassium nutrition to fuel cell division and maximize final fruit grade.
+                    </p>
+                    <div class="p-3 bg-teal-50 rounded-xl border border-teal-100 text-xs text-teal-800 flex gap-3">
+                        <i class="ph ph-info text-lg text-teal-600 shrink-0"></i>
+                        <div>
+                            <strong>Agrotech Insight:</strong> Grading of MD2 is strictly based on harvest weight. Grade A exceeds 1.5kg, Grade B is 1.2kg to 1.5kg, and Grade C is under 1.2kg. Predicting this curve allows harvest yields forecasting.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Math Formula Display Card -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col space-y-4">
+                    <div class="flex items-center space-x-2 text-indigo-700 font-bold uppercase tracking-wider text-xs">
+                        <i class="ph-bold ph-function"></i>
+                        <span>Mathematical Formulation</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Logistic Growth & First Derivative</h3>
+                    
+                    <!-- Logistic Formula Box -->
+                    <div class="bg-slate-50 p-4 rounded-xl space-y-3">
+                        <div>
+                            <span class="text-xs font-bold text-slate-500 block">FRUIT MASS FUNCTION f(x):</span>
+                            <div class="py-2 text-center text-sm overflow-x-auto text-slate-800" id="latex-fx">
+                                $$f(x) = \frac{L}{1 + e^{-k(x - x_0)}}$$
+                            </div>
+                        </div>
+                        <hr class="border-slate-200">
+                        <div>
+                            <span class="text-xs font-bold text-slate-500 block">FIRST DERIVATIVE (RATE OF CHANGE) f'(x):</span>
+                            <div class="py-2 text-center text-sm overflow-x-auto text-slate-800" id="latex-dfx">
+                                $$f'(x) = \frac{L \cdot k \cdot e^{-k(x - x_0)}}{(1 + e^{-k(x - x_0)})^2}$$
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-500 space-y-1 pl-1">
+                        <p>&bull; <strong>\(x\)</strong>: Time in weeks post-induction (emergence to harvest).</p>
+                        <p>&bull; <strong>\(L\)</strong>: Carrying capacity / maximum target fruit mass (grams).</p>
+                        <p>&bull; <strong>\(k\)</strong>: Growth rate constant scaling the slope.</p>
+                        <p>&bull; <strong>\(x_0\)</strong>: Week of peak growth rate (inflection point).</p>
+                    </div>
+                </div>
+
+                <!-- Dynamic Parameters Card -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2 text-amber-700 font-bold uppercase tracking-wider text-xs">
+                            <i class="ph-bold ph-sliders-horizontal"></i>
+                            <span>Environmental Controls</span>
+                        </div>
+                        <button id="reset-params" class="text-xs font-semibold text-emerald-600 hover:text-emerald-800 flex items-center gap-1 transition-colors">
+                            <i class="ph ph-arrows-counter-clockwise"></i> Reset
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-500">
+                        Simulate different soil conditions, fertilizer regimens, or temperature stresses by modifying parameters.
+                    </p>
+
+                    <!-- Slider 1: L -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                            <span class="font-semibold text-slate-700">Max Mass Capacity (\(L\))</span>
+                            <span class="text-slate-900 font-bold" id="val-L">1800 g (Grade A)</span>
+                        </div>
+                        <input type="range" id="param-L" min="1000" max="2500" step="50" value="1800" 
+                            class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                    </div>
+
+                    <!-- Slider 2: k -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                            <span class="font-semibold text-slate-700">Growth Rate Constant (\(k\))</span>
+                            <span class="text-slate-900 font-bold" id="val-k">0.35</span>
+                        </div>
+                        <input type="range" id="param-k" min="0.2" max="0.6" step="0.05" value="0.35" 
+                            class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                    </div>
+
+                    <!-- Slider 3: x0 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                            <span class="font-semibold text-slate-700">Peak Growth Week (\(x_0\))</span>
+                            <span class="text-slate-900 font-bold" id="val-x0">Week 12</span>
+                        </div>
+                        <input type="range" id="param-x0" min="8" max="16" step="1" value="12" 
+                            class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Panel: Graph & Interactive Calculator HUD (7 Columns) -->
+            <div class="lg:col-span-7 flex flex-col space-y-6">
+                
+                <!-- Main Interactive Graph Panel -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                        <div>
+                            <div class="flex items-center space-x-2 text-emerald-700 font-bold uppercase tracking-wider text-xs">
+                                <i class="ph-bold ph-chart-line-up"></i>
+                                <span>Interactive Growth Curve & Derivative</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">Calculus Modeling Dashboard</h3>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="px-2 py-1 bg-emerald-50 text-emerald-700 rounded text-[10px] font-semibold flex items-center gap-1 border border-emerald-100">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Mass Curve f(x)
+                            </span>
+                            <span class="px-2 py-1 bg-amber-50 text-amber-700 rounded text-[10px] font-semibold flex items-center gap-1 border border-amber-100">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Rate f'(x) (x10)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Instructions Box -->
+                    <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i class="ph-bold ph-cursor-click text-indigo-600 text-base animate-bounce"></i>
+                            <span><strong>Click anywhere inside the chart canvas</strong> to lock calculation and generate tangent line!</span>
+                        </div>
+                        <button id="clear-selected" class="hidden text-[11px] font-bold text-red-600 hover:underline">Clear Lock</button>
+                    </div>
+
+                    <!-- Chart Container -->
+                    <div class="relative w-full h-72 sm:h-96">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Real-time Calculus HUD & Layman Translation -->
+                <div class="bg-slate-900 text-slate-100 p-6 rounded-3xl shadow-xl flex flex-col space-y-6 relative overflow-hidden glow-green">
+                    <!-- Background aesthetic decorations -->
+                    <div class="absolute -right-16 -top-16 w-36 h-36 rounded-full bg-emerald-600/10 blur-xl"></div>
+                    <div class="absolute -left-16 -bottom-16 w-36 h-36 rounded-full bg-teal-600/10 blur-xl"></div>
+
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></div>
+                            <span class="text-xs uppercase tracking-widest font-bold text-slate-400">AgriMath Calculation HUD</span>
+                        </div>
+                        <span class="text-[10px] uppercase font-bold text-slate-400 bg-slate-800 px-2.5 py-1 rounded-full flex items-center gap-1 border border-slate-700" id="hud-status">
+                            <i class="ph ph-hand-pointing"></i> Live Tracking
+                        </span>
+                    </div>
+
+                    <!-- HUD Metrics Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <!-- Metric 1: Week -->
+                        <div class="bg-slate-800/50 p-4 rounded-2xl border border-slate-800">
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Observation Time</span>
+                            <div class="flex items-baseline space-x-1">
+                                <span class="text-3xl font-extrabold tracking-tight text-white" id="hud-week">12.0</span>
+                                <span class="text-xs font-semibold text-slate-400">Weeks</span>
+                            </div>
+                            <span class="text-[10px] text-emerald-400 font-medium block mt-1">Post-Induction Phase</span>
+                        </div>
+
+                        <!-- Metric 2: Function Value f(x) -->
+                        <div class="bg-slate-800/50 p-4 rounded-2xl border border-slate-800">
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Instantaneous Mass \(f(x)\)</span>
+                            <div class="flex items-baseline space-x-1">
+                                <span class="text-3xl font-extrabold tracking-tight text-emerald-400" id="hud-mass">900.0</span>
+                                <span class="text-xs font-semibold text-slate-400">Grams</span>
+                            </div>
+                            <span class="text-[10px] text-slate-400 font-medium block mt-1" id="hud-grade">Grade C (Developmental)</span>
+                        </div>
+
+                        <!-- Metric 3: Derivative Value f'(x) -->
+                        <div class="bg-slate-800/50 p-4 rounded-2xl border border-slate-800">
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Growth Velocity \(f'(x)\)</span>
+                            <div class="flex items-baseline space-x-1">
+                                <span class="text-3xl font-extrabold tracking-tight text-amber-400" id="hud-derivative">157.5</span>
+                                <span class="text-xs font-semibold text-slate-400">g/Week</span>
+                            </div>
+                            <span class="text-[10px] text-amber-300 font-medium block mt-1">Daily Gain: <span id="hud-daily">22.5</span>g/day</span>
+                        </div>
+                    </div>
+
+                    <!-- Layman Explanation Output -->
+                    <div class="bg-slate-850 p-4 rounded-2xl border border-slate-800/80 space-y-2">
+                        <div class="flex items-center space-x-2 text-indigo-400 text-xs font-bold uppercase tracking-wider">
+                            <i class="ph ph-translate"></i>
+                            <span>Layman Growth Analysis</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light italic" id="hud-explanation">
+                            Hover over or click on any position along the chart to trigger dynamic bioscience calculus translations and crop development insights.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Malaysian Agronomic Reference Section -->
+        <section id="mardi-data-sources" class="mt-12 bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
+            <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2 mb-4">
+                <i class="ph-bold ph-database text-emerald-700"></i>
+                Malaysian Agrotechnological Validation & Field Context
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-600">
+                <div class="space-y-3">
+                    <h4 class="font-bold text-slate-800 flex items-center gap-1.5 text-emerald-700">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
+                        MARDI Crop Standards
+                    </h4>
+                    <p class="leading-relaxed text-xs">
+                        Growth studies published in the <strong class="text-slate-800">MARDI Research Journal</strong> specify that premium Malaysian MD2 pineapples follow an S-shape (sigmoid) curve. MD2 exhibits rapid maturation during week 10 to 15, matching the peak value of \(f'(x)\) plotted in our simulator.
+                    </p>
+                    <a href="https://www.mardi.gov.my" target="_blank" class="text-xs text-emerald-600 hover:underline inline-flex items-center gap-1">
+                        Visit MARDI Portal <i class="ph ph-arrow-square-out"></i>
+                    </a>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-bold text-slate-800 flex items-center gap-1.5 text-emerald-700">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
+                        LPNM Grade Classification
+                    </h4>
+                    <p class="leading-relaxed text-xs">
+                        The <strong class="text-slate-800">Lembaga Perindustrian Nanas Malaysia (LPNM)</strong> enforces weight categories for export quality. In our model, adjusting capacity parameter \(L\) directly impacts whether the harvested fruit achieves Grade A (&gt;1.5kg) or Grade B (&gt;1.2kg) standing.
+                    </p>
+                    <a href="https://www.mpib.gov.my" target="_blank" class="text-xs text-emerald-600 hover:underline inline-flex items-center gap-1">
+                        Visit LPNM Webpage <i class="ph ph-arrow-square-out"></i>
+                    </a>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-bold text-slate-800 flex items-center gap-1.5 text-emerald-700">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
+                        Agrotechnical Application
+                    </h4>
+                    <p class="leading-relaxed text-xs">
+                        By applying potassium fertilizer boosters (K-sources like Potassium Sulfate) precisely during the maximum acceleration phase of the curve, agronomists capitalize on osmotic pressure to push the carrying capacity \(L\) upwards.
+                    </p>
+                    <span class="text-xs text-slate-400 font-semibold block">Source: National Agrofood Policy 2.0 (DAN2.0)</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 SFA Agrotech Malaysia Simulation Project. Developed for Advanced Agrobiotechnology & Mathematics Curriculum.</p>
+            <p class="flex items-center gap-2">
+                <i class="ph ph-heart text-red-500"></i> Empowering Bioscience through Calculus
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Core Simulation variables
+        let L = 1800;  // Carrying Capacity (grams)
+        let k = 0.35;  // Growth Rate constant
+        let x0 = 12;   // Inflection point (week of maximum growth)
+        
+        let selectedWeek = 12; // Initially selected observation week
+        let isLocked = false;  // Whether calculation is locked on click
+
+        // References to UI elements
+        const sliderL = document.getElementById('param-L');
+        const sliderk = document.getElementById('param-k');
+        const sliderx0 = document.getElementById('param-x0');
+
+        const valL = document.getElementById('val-L');
+        const valk = document.getElementById('val-k');
+        const valx0 = document.getElementById('val-x0');
+
+        const hudWeek = document.getElementById('hud-week');
+        const hudMass = document.getElementById('hud-mass');
+        const hudDerivative = document.getElementById('hud-derivative');
+        const hudDaily = document.getElementById('hud-daily');
+        const hudGrade = document.getElementById('hud-grade');
+        const hudExplanation = document.getElementById('hud-explanation');
+        const hudStatus = document.getElementById('hud-status');
+        const btnClearSelected = document.getElementById('clear-selected');
+        const btnResetParams = document.getElementById('reset-params');
+
+        // Mathematical growth function f(x)
+        function f(x) {
+            return L / (1 + Math.exp(-k * (x - x0)));
+        }
+
+        // Mathematical growth rate derivative f'(x)
+        function df(x) {
+            const expTerm = Math.exp(-k * (x - x0));
+            return (L * k * expTerm) / Math.pow(1 + expTerm, 2);
+        }
+
+        // Get Layman Explanation based on current week growth stage
+        function getLaymanExplanation(x, mass, rate) {
+            if (x < 6.5) {
+                return `**Phase I: Lag Phase (Early Development).** The plant has just finished flowering. Energy is being prioritized for structural growth of the root system rather than physical fruit mass. The daily expansion of **${(rate/7).toFixed(1)}g/day** is modest. No heavy potassium additions are needed yet; concentrate on nitrogen irrigation and soil stability.`;
+            } else if (x >= 6.5 && x <= 15.5) {
+                const percentDone = ((mass / L) * 100).toFixed(0);
+                if (Math.abs(x - x0) < 0.5) {
+                    return `**Phase II: Peak Grand Period (Inflection Point).** This is the ultimate peak of fruit development! The derivative is maximized at **${rate.toFixed(1)}g/week** (nearly **${(rate/7).toFixed(1)}g/day**). At this instant, the pineapple has achieved **${percentDone}%** of its potential size. Critical potassium top-dressing must be done immediately to sustain this frantic cell swelling.`;
+                } else if (x < x0) {
+                    return `**Phase II: Exponential Acceleration.** The cellular expansion rate is climbing rapidly. Every single day, the fruit is packing on more mass than the day before. The instantaneous growth of **${rate.toFixed(1)}g/week** indicates that cell-swelling is at full capacity. Irrigation should be maintained strictly to facilitate vascular transport.`;
+                } else {
+                    return `**Phase II: Exponential Deceleration.** Although the fruit mass is still climbing beautifully towards **${mass.toFixed(0)}g**, the growth rate has begun slowing down from its absolute peak. The cells are finishing cell division and fully transitioning into sugar accumulation (maturation).`;
+                }
+            } else if (x > 15.5 && x < 20.0) {
+                return `**Phase III: Maturation Transition.** Growth rate has decreased down to **${rate.toFixed(1)}g/week**. The plant is channeling almost all nutrient flow directly into internal sugars, esters, and vitamins. Physical expansion is complete; focus shifts towards managing shelf life and skin coloration.`;
+            } else {
+                return `**Phase IV: Commercial Harvesting.** The growth rate has flattened out and approaches zero (**${rate.toFixed(1)}g/week**). MD2 has achieved standard harvest weight of **${(mass/1000).toFixed(2)}kg**, landing firmly in export grade categories. Harvest immediately! Delaying will cause structural fermentation, decreasing export market viability.`;
+            }
+        }
+
+        // Return LPNM Grade Classification
+        function getGrade(mass) {
+            if (mass >= 1500) {
+                return "Grade A Premium (Export Quality)";
+            } else if (mass >= 1200) {
+                return "Grade B Medium Market Quality";
+            } else {
+                return "Grade C Standard (Processing/Local)";
+            }
+        }
+
+        // Setup arrays for Chart.js dataset
+        const weeks = [];
+        for (let i = 0; i <= 22; i += 0.5) {
+            weeks.push(i);
+        }
+
+        // Build data arrays for plotting
+        function buildChartData() {
+            const massData = [];
+            const rateData = [];
+            weeks.forEach(w => {
+                massData.push(f(w));
+                // Multiply rate by 10 to plot nicely on dual/scaled axis representation
+                rateData.push(df(w) * 10);
+            });
+            return { massData, rateData };
+        }
+
+        // Calculate a dynamic tangent line array at selected week
+        function buildTangentLineData(selectedX) {
+            const tangentY0 = f(selectedX);
+            const slope = df(selectedX);
+            
+            return weeks.map(x => {
+                // Tangent equation: y = m(x - x0) + y0
+                const yVal = slope * (x - selectedX) + tangentY0;
+                // Bound to meaningful display values
+                return (yVal >= 0 && yVal <= L * 1.1) ? yVal : null;
+            });
+        }
+
+        // Initialize Chart.js
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        const initialData = buildChartData();
+        const initialTangent = buildTangentLineData(selectedWeek);
+
+        const growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: weeks,
+                datasets: [
+                    {
+                        label: 'MD2 Fruit Mass f(x) (Grams)',
+                        data: initialData.massData,
+                        borderColor: '#059669', // Emerald 600
+                        backgroundColor: 'rgba(5, 150, 105, 0.04)',
+                        fill: true,
+                        tension: 0.35,
+                        borderWidth: 3,
+                        pointRadius: 0,
+                        pointHoverRadius: 6,
+                        yAxisID: 'y',
+                    },
+                    {
+                        label: "Instantaneous Growth Rate f'(x) (x10 g/week)",
+                        data: initialData.rateData,
+                        borderColor: '#d97706', // Amber 600
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.35,
+                        borderWidth: 2,
+                        pointRadius: 0,
+                        pointHoverRadius: 6,
+                        yAxisID: 'y',
+                    },
+                    {
+                        label: 'Tangent Line (Inst. Growth Slope)',
+                        data: initialTangent,
+                        borderColor: '#4f46e5', // Indigo 600
+                        borderWidth: 2,
+                        pointRadius: 0,
+                        fill: false,
+                        tension: 0,
+                        borderDash: [2, 2],
+                        hidden: false,
+                        yAxisID: 'y',
+                    },
+                    {
+                        label: 'Locked Analysis Node',
+                        data: [{x: selectedWeek, y: f(selectedWeek)}],
+                        borderColor: '#4f46e5',
+                        backgroundColor: '#ffffff',
+                        borderWidth: 3,
+                        pointRadius: 7,
+                        pointHoverRadius: 9,
+                        type: 'scatter',
+                        showLine: false,
+                        yAxisID: 'y'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    tooltip: {
+                        enabled: true,
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label.includes("f'(x)")) {
+                                    return `Instantaneous Rate f'(x): ${(context.raw / 10).toFixed(1)} g/week`;
+                                } else if (label.includes("f(x)")) {
+                                    return `Fruit Mass f(x): ${context.raw.toFixed(1)} grams`;
+                                } else if (label.includes("Tangent")) {
+                                    return null; // hide from direct tooltip to prevent clutter
+                                }
+                                return null;
+                            }
+                        }
+                    },
+                    legend: {
+                        display: false // Using custom legends in card headers
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Weeks Post-Induction (Age of Fruit)',
+                            color: '#475569',
+                            font: { size: 11, weight: 'bold' }
+                        },
+                        grid: { color: '#f1f5f9' },
+                        ticks: { color: '#64748b' }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Fruit Mass (g) & Scaled Rate',
+                            color: '#475569',
+                            font: { size: 11, weight: 'bold' }
+                        },
+                        grid: { color: '#f1f5f9' },
+                        ticks: { color: '#64748b' },
+                        suggestedMax: 2000
+                    }
+                },
+                onHover: (event, activeElements) => {
+                    // Update HUD live on hover ONLY if we aren't locked by clicking
+                    if (!isLocked && activeElements.length > 0) {
+                        const index = activeElements[0].index;
+                        const hoveredWeek = weeks[index];
+                        updateHUD(hoveredWeek);
+                    }
+                },
+                onClick: (event, activeElements) => {
+                    if (activeElements.length > 0) {
+                        const index = activeElements[0].index;
+                        selectedWeek = weeks[index];
+                        isLocked = true;
+                        
+                        updateHUD(selectedWeek);
+                        updateChartVisuals();
+                        
+                        // Toggle lock UI indicator
+                        hudStatus.innerHTML = '<i class="ph-bold ph-lock text-amber-400"></i> Locked View';
+                        hudStatus.classList.remove('bg-slate-800', 'text-slate-400', 'border-slate-700');
+                        hudStatus.classList.add('bg-amber-500/10', 'text-amber-300', 'border-amber-400/20');
+                        btnClearSelected.classList.remove('hidden');
+                    }
+                }
+            }
+        });
+
+        // Update values in UI dashboard HUD
+        function updateHUD(week) {
+            const currentMass = f(week);
+            const currentRate = df(week);
+            
+            hudWeek.textContent = week.toFixed(1);
+            hudMass.textContent = currentMass.toFixed(1);
+            hudDerivative.textContent = currentRate.toFixed(1);
+            hudDaily.textContent = (currentRate / 7).toFixed(1);
+            
+            hudGrade.textContent = getGrade(currentMass);
+            hudExplanation.textContent = getLaymanExplanation(week, currentMass, currentRate);
+        }
+
+        // Update Tangent lines and scattering lock indicators on Chart
+        function updateChartVisuals() {
+            const chartData = buildChartData();
+            
+            growthChart.data.datasets[0].data = chartData.massData;
+            growthChart.data.datasets[1].data = chartData.rateData;
+            
+            // Adjust upper scale range dynamically based on parameter target L
+            growthChart.options.scales.y.suggestedMax = Math.ceil((L * 1.15) / 100) * 100;
+
+            // Compute and assign updated tangent line details
+            growthChart.data.datasets[2].data = buildTangentLineData(selectedWeek);
+            growthChart.data.datasets[3].data = [{x: selectedWeek, y: f(selectedWeek)}];
+            
+            growthChart.update('none'); // Quick smooth update
+        }
+
+        // Hook sliders events
+        function handleParamChanges() {
+            L = parseFloat(sliderL.value);
+            k = parseFloat(sliderk.value);
+            x0 = parseInt(sliderx0.value);
+
+            valL.innerHTML = `${L} g <span class="text-xs font-normal text-slate-500">(${getGrade(L)})</span>`;
+            valk.textContent = k;
+            valx0.textContent = `Week ${x0}`;
+
+            updateHUD(selectedWeek);
+            updateChartVisuals();
+        }
+
+        sliderL.addEventListener('input', handleParamChanges);
+        sliderk.addEventListener('input', handleParamChanges);
+        sliderx0.addEventListener('input', handleParamChanges);
+
+        // Clear view locking
+        btnClearSelected.addEventListener('click', () => {
+            isLocked = false;
+            hudStatus.innerHTML = '<i class="ph ph-hand-pointing"></i> Live Tracking';
+            hudStatus.classList.add('bg-slate-800', 'text-slate-400', 'border-slate-700');
+            hudStatus.classList.remove('bg-amber-500/10', 'text-amber-300', 'border-amber-400/20');
+            btnClearSelected.classList.add('hidden');
+        });
+
+        // Reset simulation variables to standard values
+        btnResetParams.addEventListener('click', () => {
+            sliderL.value = 1800;
+            sliderk.value = 0.35;
+            sliderx0.value = 12;
+            isLocked = false;
+            selectedWeek = 12;
+
+            btnClearSelected.classList.add('hidden');
+            hudStatus.innerHTML = '<i class="ph ph-hand-pointing"></i> Live Tracking';
+            hudStatus.classList.add('bg-slate-800', 'text-slate-400', 'border-slate-700');
+            hudStatus.classList.remove('bg-amber-500/10', 'text-amber-300', 'border-amber-400/20');
+
+            handleParamChanges();
+        });
+
+        // Initialize display values on startup
+        window.onload = function() {
+            updateHUD(selectedWeek);
+            updateChartVisuals();
+        };
+    </script>
+</body>
+</html>
